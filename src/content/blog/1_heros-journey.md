@@ -4,7 +4,7 @@ date: "last updated in late november, 2026"
 sortDate: "2026-09-01"
 homepagePinned: true
 readTime: ""
-pinned: false
+pinned: true
 teaser: "got"
 thumbnail: "public/assets/thumbnails/topster.png"
 ---
