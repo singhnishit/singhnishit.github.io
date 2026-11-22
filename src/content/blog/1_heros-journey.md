@@ -1,15 +1,33 @@
 ---
 title: "what i'm reading / watching / listening to"
-date: "Last updated in September 2026"
+date: "last updated in late november, 2026"
 sortDate: "2026-09-01"
 homepagePinned: true
-readTime: "2 min"
-pinned: true
+readTime: ""
+pinned: false
 teaser: "got"
 thumbnail: "public/assets/thumbnails/topster.png"
 ---
 
--white tiger, noah baumbach (current favourite)
+-two airships / exploder falls, candy claws *(current favourite)*
+
+-in the aeroplane over the sea, neutral milk hotel
+
+-the new sound, geordie greep
+
+-merriweather post pavilion, animal collective
+
+-twin fantasy, car seat headrest
+
+-ants from up there, black country new road
+
+-to see the next part of the dream, parannoul
+
+-can you please be quiet, please?, raymond carver *(current favourite)*
+
+-silicon valley, HBO *(hmm)*
+
+-white tiger, noah baumbach *(current favourite)*
 
 -catcher in the rye, j.d. salinger
 
