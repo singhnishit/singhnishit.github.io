@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import BlogPostList from '../../components/BlogPostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { newestFirst } from '../../utils/blog.mjs';
+
+const posts = newestFirst(await getCollection('blog', ({ data }) => data.archived));
+---
+
+<Layout title="archive" pageTitle="blog archive" fitContent>
+    {posts.length > 0 ? <BlogPostList posts={posts} detailed /> : <p>no archived posts yet.</p>}
+    <a href={`${import.meta.env.BASE_URL}blog/`}>← blog</a>
+</Layout>

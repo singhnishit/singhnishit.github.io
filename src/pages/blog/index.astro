@@ -4,9 +4,9 @@ import BlogPostList from '../../components/BlogPostList.astro';
 import { getCollection } from 'astro:content';
 import { newestFirst, pinnedFirst } from '../../utils/blog.mjs';
 
-const allPosts = pinnedFirst(await getCollection('blog'));
+const posts = pinnedFirst(await getCollection('blog', ({ data }) => !data.archived));
 
-const latestDate = newestFirst(allPosts)[0]?.data.sortDate ?? null;
+const latestDate = newestFirst(posts)[0]?.data.sortDate ?? null;
 
 // Format "latest entry in mar 2026"
 function formatLatest(dateStr: string) {
@@ -75,9 +75,11 @@ function formatLatest(dateStr: string) {
     <section id = "archive" class="list-section">
         <h3>{latestDate ? `(${formatLatest(latestDate)})` : ''}</h3>
 
-        {allPosts.length > 0 ? <BlogPostList posts={allPosts} detailed /> : (
+        {posts.length > 0 ? <BlogPostList posts={posts} detailed /> : (
             <p style="font-size: 12px; color: #767877; margin: 20px 0;">no posts yet.</p>
         )}
+
+        <p><a href={`${import.meta.env.BASE_URL}blog/archive/`}>archive</a></p>
 
         <div class="color-blocks">
             <span class="block red"></span>

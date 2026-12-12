@@ -86,6 +86,7 @@ const blogCollection = defineCollection({
       return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
     }, 'Use a valid calendar date'),
     homepagePinned: z.boolean().default(false),
+    archived: z.boolean().default(false),
     readTime: z.string().optional(),
     pinned: z.boolean().default(false),
     context: blogContext.optional(),

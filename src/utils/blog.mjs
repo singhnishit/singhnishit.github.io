@@ -23,7 +23,7 @@ export function newestFirst(posts) {
 }
 
 export function homepagePosts(posts) {
-  return pinnedFirst(posts).filter(post => post.data.homepagePinned).slice(0, 8);
+  return pinnedFirst(posts).filter(post => post.data.homepagePinned && !post.data.archived).slice(0, 8);
 }
 
 export function pinnedFirst(posts) {
