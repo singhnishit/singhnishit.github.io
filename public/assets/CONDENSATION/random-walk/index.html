@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Random walk</title>
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="walk.css">
+    <script type="module" src="walk.mjs"></script>
+</head>
+<body>
+    <main>
+        <svg id="plot" role="img" aria-label="Random walk. Horizontal axis t is time. Vertical axis S is position." aria-describedby="walk-summary">
+            <desc id="walk-summary"></desc>
+            <defs>
+                <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z"/>
+                </marker>
+            </defs>
+            <g id="axes" aria-hidden="true"></g>
+            <g id="walk" aria-hidden="true"></g>
+        </svg>
+        <form class="controls">
+            <input id="steps" aria-label="Time steps" type="number" min="1" max="50" step="1" value="12" required>
+            <button type="submit">generate new walk</button>
+        </form>
+    </main>
+</body>
+</html>

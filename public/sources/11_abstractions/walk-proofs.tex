@@ -1,0 +1,803 @@
+% UTF-8. Single source file; compile with Tectonic or twice with XeLaTeX.
+% Mapping to the 13 Dec 2026 revision: P1=1; P2=2-3; P3=4-5a; P4=5b-6;
+% P5=7-8; P6=9-10; P7=11; appendix A preserves the 11 Dec arguments.
+% Numerical constants use nats except for the explicit two-step calculation.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=18mm,bottom=18mm,headheight=13pt,headsep=10pt,footskip=20pt]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs,fancyhdr}
+\setmainfont{LinLibertine_R.otf}[ItalicFont=LinLibertine_RI.otf,BoldFont=LinLibertine_RB.otf,BoldItalicFont=LinLibertine_RBI.otf,Ligatures=NoCommon]
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={When does randomization help condensation? Complete proofs for fair random walks},
+pdfsubject={Conditioned scores, deterministic rounding, pair bounds and uniform asymptotics},
+pdfkeywords={random walk, condensation, proof, uniform derandomization, conditional entropy}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus .2pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{}
+\fancyhead[L]{\small Random-walk condensation \quad / \quad Complete proofs}
+\fancyhead[R]{\small\running\quad\textbf{\thepage}}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\parttitle}[3]{\clearpage\renewcommand{\running}{#2}%
+  \pdfbookmark[1]{#1. #3}{part#1}%
+  {\fontsize{14}{16}\selectfont\bfseries #1\quad #3\par}\nobreak}
+\newcommand{\block}[2]{\par\addvspace{4pt}\phantomsection\label{#1}%
+  \textbf{#2.}\enspace}
+\newcommand{\proofmark}{\unskip\nobreak\hfill\rule{4pt}{4pt}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ed}{\varepsilon_{\mathrm{det}}}
+\newcommand{\es}{\varepsilon_{\mathrm{stoch}}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\citekey}[2]{\hyperlink{ref#1}{[#2]}}
+\newcommand{\refitem}[3]{\par\noindent\hypertarget{ref#1}{}%
+ \hangindent=2.8em\hangafter=1\makebox[2.8em][l]{\bfseries#2}#3\par}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\running}{Model and results}
+\pdfbookmark[1]{1. Model and results}{part1}
+{\fontsize{17}{19}\selectfont\bfseries When does randomization help condensation?\par}
+Complete proofs for the 13 December 2026 revision. The appendix records the earlier proof of 11 December.
+\block{setting}{1.1\quad Law and conventions}
+All alphabets are finite. Conditional laws need only be specified almost surely unless explicitly extended.
+All entropies use \(\ln\) (nats) except §2.1 (bits). Use \(0\ln0=0\), \(H(V)=-\sum_v p(v)\ln p(v)\),
+\(H(V\mid W)=\E_W H(p_{V\mid W})\), \(I(U;V\mid W)=H(U\mid W)-H(U\mid V,W)\).
+An empty tuple is constant. Let \(X=(X_i)_{i\in I}\) have law \(p\) and \(I=\{1,\dots,n\}\), \(n\ge1\).
+For walk results \(S_0=0,\ S_t=\sum_{j=1}^t\xi_j\) with independent uniform signs \(\xi_j\),
+\(X_i=S_{t_i}\) and arbitrary fixed integers \(0=t_0<t_1<\dots<t_n\). Set \(d_i=t_i-t_{i-1}\).
+\block{model}{1.2\quad Admissible models}
+A coupling \(Y=(Y_A)_{\varnothing\ne A\subseteq I}\) with \(X\) must satisfy
+\(H(X_i\mid (Y_A)_{A\ni i})=0\) for each \(i\). Slots may be dependent or constant.
+For \(\varnothing\ne K\subseteq I\) put \(F_K=\{A\subseteq I:A\cap K\ne\varnothing\}\),
+\(Y_F=(Y_A)_{A\in F}\), \(X_K=(X_i)_{i\in K}\) and \(Y_{>A}=(Y_B)_{B\supsetneq A}\). Define
+\begin{equation}\label{score}
+ w_A=H(Y_A\mid Y_{>A}),\quad
+ \chi_Y(K)=\sum_{A\in F_K}w_A,\quad e_Y(K)=\chi_Y(K)-H(X_K),\quad G(Y)=\max_K e_Y(K).
+\end{equation}
+Set \(\es(p)=\inf_Y G(Y)\) and \(\ed(p)=\inf_{Y:H(Y\mid X)=0}G(Y)\).
+We use \(X\) and its law \(p\) interchangeably in the optima, and \(P\) for a model with joint law \(P\). All finite alphabet sizes are allowed. Determinism permits access to the entire \(X\) at every address.
+Inclusion gives \(\es\le\ed\). For \(n=1\), storing \(X_1\) attains zero, which is minimal by \eqref{split}.
+\block{main}{1.3\quad Main theorem and proof locations}
+For the fair walk, the following statements hold with absolute constants. Changing entropy units preserves ratios.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Hypotheses and proof & Conclusion\\ \midrule
+\(t_1=1,t_2=2,n=2\) (\hyperref[twoexact]{§2.1}) & \(\ed=1/2,\quad\es=h_2(1/4)/2=0.405639\ldots\) bits\\[2pt]
+Any schedule, \(n\ge2\) (\hyperref[pairtest]{§4.3}, \hyperref[ratioresult]{§5.2}) & \(\es>0,\quad 1\le\ed/\es\le10,\quad\sup_{t_1<\cdots<t_n}(\ed/\es-1)=O(n2^{-n/2})\)\\[2pt]
+Any schedule (\hyperref[tree]{§§5.3--5.4}) & \(\ed<10n,\qquad 0\le\ed-\es=O(n^{3/2}2^{-n/2})\)\\[2pt]
+\(t_i=id,\ d\in\mathbb N_{>0}\) (\hyperref[linear]{§6}) & \(\floor{n/3}/1080\le\es\le\ed\le n\ln6\)\\[2pt]
+Same, \(d\) fixed (\hyperref[limit]{§7.1}) & \(\lim_{n\to\infty}\es/n=\lim_{n\to\infty}\ed/n\in[1/3240,\ln6]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\block{decomp}{1.4\quad Gap decomposition}
+Call \(F\) upward closed if it includes every superset of each of its members. Set
+\(M(F)=\sum_{A\in F}w_A-H(Y_F)\). Expanding entropy with strict supersets first gives
+\(M(F)\ge0\), since conditioning on all earlier slots can only reduce each cost. For
+upward-closed \(F\subseteq F'\) we can list \(F\) first in such an order of \(F'\). The
+additional differences are nonnegative, so \(M(F)\le M(F')\). Reconstruction gives
+\begin{equation}\label{split}
+ e_Y(K)=M(F_K)+H(Y_{F_K}\mid X_K).
+\end{equation}
+In detail, let \(A_1,\ldots,A_s\) list \(F\) in this order and \(V_j=(Y_{A_i})_{i<j}\). Since \(Y_{>A_j}\) is a subtuple of \(V_j\),
+\[
+ M(F)=\sum_{j=1}^{s} I(Y_{A_j};V_j\mid Y_{>A_j}) .
+\]
+For \(F_K\) we have \(H(X_K\mid Y_{F_K})=0\), so \(H(Y_{F_K})-H(X_K)=H(Y_{F_K}\mid X_K)\).
+For example, with \(n=3\), \(F_{\{2\}}=\{2,12,23,123\}\) (concatenated digits denote sets).
+The query \(\{1,2\}\) activates all slots except \(3\) and counts \(12\) only once.
+
+\block{normal}{1.5\quad Normalization and Lemma 1}
+For every finite law, \(\ed\le(n+1)\es\).
+\emph{Proof.} Replace \(Y_{\{i\}}\) by \(X_i\). Only its own weight changes, and it can only
+decrease since \(H(X_i\mid Y_{>\{i\}})\le H(Y_{\{i\}}\mid Y_{>\{i\}})\) by reconstruction.
+Call a model with these raw singletons \emph{normalized}. Since
+\(F_K=\bigcup_{i\in K}F_{\{i\}}\), monotonicity and conditional subadditivity give
+\[
+ e_Y(K)\le e_Y(I)+\sum_{i\in K}H(Y_{F_{\{i\}}}\mid X_i)
+          \le e_Y(I)+\sum_{i\in I}e_Y(\{i\}).
+\]
+With the shared alphabets fixed, this last sum is concave in the channel from \(X\) to the
+tuple of shared slots. Each weight is a conditional entropy, concave in a joint law that
+depends affinely on the channel. In detail, if \(J\) indexes a mixture of joint laws, then
+\(H(V\mid W)\ge H(V\mid W,J)=\sum_j\Pr(J=j)H_j(V\mid W)\). For a channel
+\(P(U\mid X)\) to the shared tuple \(U\), give table \(f\) mass
+\(\prod_{x:p(x)>0}P(f(x)\mid x)\). Summing over the other rows recovers each conditional law.
+Thus some table
+has sum at most \((n+1)G(Y)\). Its raw singletons guarantee reconstruction. Take the infimum.
+\proofmark
+
+For the same reason, any fixed nonnegative weighted sum of gaps has a deterministic minimizer.
+A minimum exists because up to relabelling each deterministic slot is one of finitely many partitions of the support.
+The argument does not commute a maximum with the mixture.
+\parttitle{2}{Separation and reference law}{An exact counterexample and a common reference law}
+\block{twoexact}{2.1\quad Exact separation at the first two times}
+This subsection uses \textbf{bits}. Put \(L=S_1\), \(R=S_2\), and let \(C\) denote the only shared
+slot. After the singleton replacement in §1, the three gaps are exactly
+\begin{equation}\label{two}
+ H(C\mid L),\qquad H(C\mid R),\qquad
+ I(L;R)+H(C\mid R)-I(L;C).
+\end{equation}
+Here \(I(\cdot\,;\cdot)\) denotes mutual information. The last expression follows by expanding
+\(H(C)+H(L\mid C)+H(R\mid C)-H(L,R)\). The second position reveals the first unless
+\(R=0\), which happens half the time. Hence \(I(L;R)=1/2\).
+If any two paths with the same \(L\) have different deterministic labels, \(H(C\mid L)\ge1/2\).
+Otherwise \(C\) is a function of a fair bit. A constant gives joint gap \(1/2\), and a
+nonconstant function gives \(H(C\mid R)=1/2\). Thus \(\ed=1/2\).
+
+Index the four equiprobable pairs \((L,R)\) by \(j=1,2,3,4\), respectively. Use a binary \(C\) with
+\[
+\begin{array}{c|cccc}
+(L,R)&(-1,-2)&(-1,0)&(1,0)&(1,2)\\ \hline
+\Pr(C=1\mid L,R)&0&1/2&1&1
+\end{array}
+\]
+Write \(h_2(v)=-v\log_2v-(1-v)\log_2(1-v)\) and \(c=h_2(1/4)/2\).
+Only path 2 uses a fresh fair coin. Given \(L=-1\) the label is 1 with probability \(1/4\), and given \(L=1\) it is always 1.
+Given \(R=0\) the probability is \(3/4\), and at the two other endpoints the label is fixed.
+Thus both singleton gaps equal \(c\). Since \(\Pr(C=1)=5/8\), the joint gap is
+\[
+   \tfrac12+2c-h_2(5/8)=0.356844\ldots<c,
+\]
+where the inequality follows by strict concavity of \(h_2\) between \(1/2\) and \(3/4\).
+Let \(Q_j\) be the conditional law of an arbitrary \(C\) on path \(j\). Suppose all three gaps
+are below \(c\). The singleton bounds imply that each mixture below has entropy less than
+\(h_2(1/4)\).
+\[
+ \underbrace{(Q_1+Q_2)/2}_{L=-1},\qquad
+ \underbrace{(Q_2+Q_3)/2}_{R=0},\qquad
+ \underbrace{(Q_3+Q_4)/2}_{L=1}.
+\]
+Each conditioning event has probability \(1/2\). For any finite law \(\nu\), \(H(\nu)\ge-\log_2\max_j\nu_j\) by averaging the pointwise bound.
+A distribution of entropy below
+\(h_2(1/4)\) has an atom of mass above \(3/4\). Indeed, a maximum mass at most \(1/2\)
+costs at least one bit, and grouping the largest atom against the rest proves the other case.
+Here \(h_2\) decreases on \([1/2,1]\). A mixture mass above \(3/4\) forces both constituents above \(1/2\) there.
+The overlaps force a common majority label \(c_0\) on all four paths.
+
+Put \(u=\Pr(C\ne c_0)\). The chord bound \(h_2(v)\ge2\min(v,1-v)\) on each path gives
+\(H(C\mid R)\ge H(C\mid L,R)\ge2u\). The same chord bound for the fair sign \(L\) gives
+\(I(L;C)\le\E|\E[L\mid C]|\le2u\). Explicitly \(1-h_2((1+t)/2)\le |t|\) for \(|t|\le1\). Put \(m_j=\E[L\,{\bf1}_{C=j}]\).
+Then \(\sum_{j\ne c_0}|m_j|\le u\) and \(|m_{c_0}|=|\sum_{j\ne c_0}m_j|\le u\) since \(\E L=0\).
+The displayed expectation of the absolute conditional mean is \(\sum_j|m_j|\).
+The joint gap in \eqref{two} is therefore at least \(1/2>c\), a contradiction. Thus \(\es=c\).
+\proofmark
+
+\block{refmodel}{2.2\quad Reference law for an arbitrary finite observation law}
+Return to nats. Assume \(n\ge2\), fix a normalized coupling \(P\) with \(g=G(P)\), and denote by
+\(U\) its tuple of shared slots (\(|A|\ge2\)). Let \(U_K\) comprise the shared slots in \(F_K\).
+Then \(Y_{F_K}=(X_K,U_K)\) up to order.
+Generate a reference law \(Q\) on all slots by visiting strict supersets first and using
+the kernel \(P(Y_A\mid Y_{>A})\) at each address. Choose arbitrary kernels at ancestor
+values of zero \(P\)-probability. Every supported assignment of \(P\) has positive \(Q\)-mass.
+Since \(F_K\) is upward closed, its marginal under \(Q\) is exactly the product of the active
+kernels. One can generate \(F_K\) first.
+
+Let \(p_K,q_K\) be the observation marginals under \(P,Q\), and put \(q=q_I\).
+Write \(D_K=D(p_K\Vert q_K)\) for relative entropy, with
+\(D(p\Vert q)=\sum_{p(x)>0}p(x)\ln(p(x)/q(x))\). On supported pairs set
+\[
+ \ell_K(x,u)=-\ln Q(U_K=u_K\mid X_K=x_K).
+\]
+The expectation of the negative log of the active product equals the sum of its conditional
+entropies under \(P\). Splitting off the cost of the observations gives
+\begin{equation}\label{ref}
+ e_P(K)=\E_P[-\ln q_K(X_K)+\ell_K(X,U)]-H(X_K)=D_K+\E_P\ell_K .
+\end{equation}
+For a new distribution on supported assignments, these same kernels give an upper bound
+on the corresponding conditional entropies, by nonnegativity of relative entropy.
+Indeed \(D(p\Vert q)\ge0\) follows from \(-\ln t\ge1-t\), and
+\(\E_p[-\ln q]=H(p)+D(p\Vert q)\). Applying this conditionally at every slot gives, for
+any supported table \(f\) with raw singletons,
+\begin{equation}\label{cross}
+ e_f(K)\le D_K+\sum_xp(x)\ell_K(x,f(x)).
+\end{equation}
+\block{envelope}{2.3\quad A common envelope}
+On the support put \(b_x=1+\ln(1/p(x))\), \(B=\max_xp(x)b_x\).
+Let \(s_x=\ln(p(x)/q(x))\), \(v_+=\max(v,0)\), and
+\(R(x,u)=\ell_I(x,u)+(s_x-1)_+\). Then
+\begin{equation}\label{control}
+ 0\le\ell_K(x,u)\le b_x+R(x,u),\qquad \E_P R\le e_P(I)\le g .
+\end{equation}
+For the first bound, the active joint mass dominates the full assignment's mass, so
+\(\ell_K\le-\ln Q(x,u)=\ell_I+\ln(1/p(x))+s_x\). For the second,
+\((s-1)_+\le s-1+e^{-s}\) and \(\sum_{p(x)>0}q(x)\le1\) give
+\(\E_P(s_X-1)_+\le D_I\). Apply \eqref{ref} at \(I\).
+
+\parttitle{3}{Finite laws}{One deterministic table for all queries}
+\block{rounding}{3.1\quad Theorem 2 (simultaneous rounding)}
+For every finite observation law and every \(\lambda>0\),
+\begin{equation}\label{round}
+ \ed(p)\le (1+\lambda)e^\lambda\es(p)+\frac{nB\ln 2}{\lambda}.
+\end{equation}
+The case \(n=1\) follows from §1.2. Use the normalized model and notation of §§2.2--2.3.
+\block{tableconstruction}{3.2\quad Construction}
+Fix \(\theta=\lambda/B\). Independently for each supported \(x\),
+draw \(u\) from \(P(U\mid X=x)\). Keep that assignment with probability
+\[
+                     \exp\{-\theta p(x)R(x,u)\}.
+\]
+Otherwise record \(x\) itself in the top slot. More precisely, set a tag \(T=\bot\) on kept
+rows and \(T=x\) on the others. The top slot holds \(T\) together with the sampled top value
+when kept, or a dummy value otherwise. Other shared slots use their sampled values on
+kept rows and constants elsewhere. Singletons always hold \(X_i\).
+Once the table is fixed all slots are functions of \(X\).
+
+\block{tag}{3.3\quad Charging exceptional rows}
+Fix a realization \(f\) of the table. If \(m\) is the total mass of tagged rows, then
+\[
+ H(T)=-(1-m)\ln(1-m)+\sum_{\rm tagged}p(x)\ln(1/p(x))
+       \le\sum_{\rm tagged}p(x)b_x .
+\]
+The expression uses \(0\ln0=0\). The inequality uses \(-(1-m)\ln(1-m)\le m\) by continuity at \(m=1\).
+Every query pays \(H(T)\) once. On a tagged row the tag
+determines all lower slots, including the raw singletons. On kept rows, condition on
+\(T=\bot\) and bound each remaining cost by cross-entropy with the original kernels.
+The top cost splits by the chain rule, and every lower conditional includes the top.
+A zero-probability branch contributes zero. Thus \(\chi_f(K)\le H(T)+\sum_{\rm kept}p(x)[-\ln q_K(x_K)+\ell_K(x,u)]\).
+Extending the nonnegative \(-\ln q_K\) term to all rows and subtracting \(H(X_K)\) gives
+\begin{equation}\label{table}
+ e_f(K)\le D_K+\sum_x p(x)V_{K,x},\qquad
+ V_{K,x}=\begin{cases}\ell_K(x,u)&\text{if kept},\\ b_x&\text{if tagged}.\end{cases}
+\end{equation}
+
+\block{mgf}{3.4\quad Exponential moment and per-query guarantee}
+For a fixed \(x,u\), abbreviate \(z=\theta p(x)\), \(b=b_x\), and \(\ell=\ell_K(x,u)\).
+Then \(zb\le\lambda\) and \(\ell-R\le b\). Taking the expectation over the keep decision gives
+\[
+\begin{aligned}
+ \E[e^{z V_{K,x}}-1\mid u]
+  &=e^{-zR}(e^{z\ell}-1)+(1-e^{-zR})(e^{zb}-1)\\
+  &\le z\ell e^{z(\ell-R)}+zR\cdot zb\,e^{zb}
+   \le z e^\lambda(\ell+\lambda R).
+\end{aligned}
+\]
+Here \(e^v-1\le ve^v\) and \(1-e^{-v}\le v\) for \(v\ge0\). Averaging over \(u\), multiplying
+over independent rows and using \(1+v\le e^v\) yields
+\[
+ \E_{\rm table}\exp\!\left(\theta\sum_xp(x)V_{K,x}\right)
+ \le \exp\!\left(\theta e^\lambda[\E_P\ell_K+\lambda e_P(I)]\right).
+\]
+Apply Markov's inequality to the exponential. For each fixed \(K\), the chance that the
+weighted sum exceeds \(e^\lambda[\E_P\ell_K+\lambda e_P(I)]+n(\ln2)/\theta\) is at most
+\(e^{-n\ln2}=2^{-n}\). The union bound over \(2^n-1\) queries is strictly below one.
+Thus some table works for every \(K\). By \eqref{table}, \eqref{ref} and \(D_K\ge0\), it obeys
+\begin{equation}\label{individual}
+ e_f(K)\le D_K+e^\lambda[\E_P\ell_K+\lambda e_P(I)]+\frac{n\ln2}{\theta}
+ \le e^\lambda[e_P(K)+\lambda e_P(I)]+\frac{nB\ln2}{\lambda}.
+\end{equation}
+Maximize over \(K\), then take the infimum over the original model. This proves Theorem 2.
+\proofmark
+
+\block{tworequests}{3.5\quad Three costs for two requests}
+Take two nonempty queries \(A,B\), possibly overlapping. Let \(D=X_{A\cap B}\),
+\(L=X_{A\setminus B}\), \(R=X_{B\setminus A}\), and \(W=Y_{F_A\cap F_B}\). An empty
+tuple is constant. Every slot needed for the overlap is in \(W\), so \(W\) determines \(D\).
+For a model with \(G(Y)=g\), we have
+\begin{equation}\label{charges}
+ H(W\mid L,D)\le g,\qquad H(W\mid R,D)\le g,\qquad I(L;R\mid W,D)\le g .
+\end{equation}
+The first two bounds follow from \eqref{split} since \(W\) is a subtuple of both active tuples. For the third, let \(V_L,V_R\) be the slots
+exclusive to the two queries. Order the common slots first and use reverse inclusion within
+each group. Every strict superset of a left-exclusive address is common or left-exclusive,
+and likewise on the right. The chain rule and reconstruction therefore give
+\[
+\begin{aligned}
+ \chi_Y(A\cup B)
+ &\ge H(W)+H(V_L\mid W)+H(V_R\mid W)\\
+ &\ge H(W)+H(L\mid W)+H(R\mid W).
+\end{aligned}
+\]
+Subtracting \(H(L,R,D)\) leaves \(H(W\mid L,R,D)+I(L;R\mid W,D)\).
+Thus all three quantities are bounded by \(g\). The same conclusion holds after conditional
+bijections of the exclusive tuples given \(D\), since they preserve the relevant conditional entropies.
+\proofmark
+
+\parttitle{4}{Prediction and pairs}{Prediction and the cost of a pair}
+\block{prediction}{4.1\quad Lemma 3 (prediction under resampling)}
+For any jointly distributed finite \(L,R,W,D\), take a complex function
+\(z(R,D)\) with \(|z|\le1\). Write \(f=\E[z\mid L,D]\). Then
+\begin{equation}\label{predict}
+\begin{aligned}
+ \E\Var(f\mid R,D)\ \le\
+ &4I(R;W\mid L,D)+4I(L;R\mid W,D)\\
+ &{}+2I(L;W\mid R,D).
+\end{aligned}
+\end{equation}
+In particular, \eqref{charges} bounds the left side by \(10g\), since
+\(I(R;W\mid L,D)\le H(W\mid L,D)\) and similarly with \(L,R\) exchanged. Conditional
+variance here uses the squared complex modulus. If \(L'\) is a fresh draw given \(R,D\),
+independent of \(L\) conditional on those values, the left side equals
+\(\tfrac12\E|f(L,D)-f(L',D)|^2\), by expanding the square and factoring the cross term given \(R,D\).
+
+\emph{Proof.} For laws \(P,Q\), a bounded test as above satisfies
+\(|\E_Pz-\E_Qz|\le2\TV(P,Q)\le\sqrt{2D_{\rm KL}(P\Vert Q)}\) by Pinsker's inequality,
+where total variation is half the \(\ell^1\) distance. For completeness, take \(A=\{P>Q\}\), \(u=P(A), v=Q(A)\).
+Grouping the two cells \(A,A^c\) subtracts an average conditional divergence, hence
+\(D_{\rm KL}(P\Vert Q)\ge u\ln(u/v)+(1-u)\ln((1-u)/(1-v))\).
+This vanishes with first derivative zero at \(u=v\) and has second derivative
+\(1/(u(1-u))\ge4\) in \(u\). Thus it is at least \(2(u-v)^2=2\TV(P,Q)^2\),
+with boundary cases by limits. Put \(a=\E[z\mid L,W,D]\) and
+\(b=\E[z\mid W,D]\). Applying this bound to the conditional laws of \(R\) and averaging gives
+\[
+ \E|f-a|^2\le2I(R;W\mid L,D),\qquad
+ \E|a-b|^2\le2I(L;R\mid W,D).
+\]
+By the conditional variance identity,
+\[
+ \E\Var(f\mid R,D)=\E\Var(f\mid R,W,D)
+                  +\E|\E[f\mid R,W,D]-\E[f\mid R,D]|^2 .
+\]
+The first term is at most \(\E|f-b|^2\le2\E|f-a|^2+2\E|a-b|^2\), since \(b\) is an
+available predictor given \(R,W,D\). The second is at most \(2I(L;W\mid R,D)\) by the
+same bounded-test argument applied to \(f(L,D)\) under the two conditional laws of \(L\).
+\proofmark
+
+\block{coupling}{4.2\quad Exchange inequality}
+For any \(Z,Z'\) with identical conditional law given \(T\), subtract their common conditional mean and use
+\(|u-v|^2\le 2|u|^2+2|v|^2\). Thus \(\E|Z-Z'|^2\le4\E\Var(Z\mid T)\).
+No conditional independence is required.
+\block{pairtest}{4.3\quad Proposition 4 (two-checkpoint obstruction)}
+Whenever a schedule contains \(L=S_a\) and \(R=S_{a+d}\), with
+\(a,d\ge1\), every model of the whole schedule satisfies
+\begin{equation}\label{pair}
+                  G(Y)\ge \frac{1}{80}\min\{a/d,1\}.
+\end{equation}
+For the pair alone the dependence on \(a/d\) is sharp up to absolute factors.
+Use the two singleton queries in §3.5, so \(D\) is constant. Choose \(\omega\in(0,\pi/2)\) with
+\(k=(\cos\omega)^d=1/\sqrt2\), and set \(z(x)=\exp(\ii\omega x)\), where \(\ii^2=-1\).
+Independence of the \(d\) later steps gives \(f(L)=\E[z(R)\mid L]=kz(L)\).
+This frequency keeps the prediction amplitude fixed as \(d\) varies.
+
+Let \(m=\min(a,d)\). Exchange the last \(m\) of the first \(a\) steps with the first \(m\)
+of the following \(d\) steps. The exchange preserves the endpoint \(R\) and the law of the walk.
+Write \(\widetilde L\) for the new first position. The conditional laws of \(L,\widetilde L\)
+given \(R\) coincide. Centering both phases at their common conditional mean gives
+\[
+ 4\E\Var(z(L)\mid R)\ \ge\ \E|z(L)-z(\widetilde L)|^2
+       =2\{1-(\cos\omega)^{2m}\}.
+\]
+Indeed \(L-\widetilde L\) is the difference of two independent \(m\)-step sums, so
+\(\E z(L-\widetilde L)=|\E z(S_m)|^2=(\cos\omega)^{2m}\).
+Here \(\E e^{\ii\omega\xi_j}=\cos\omega\) and \(|z(x)-z(y)|^2=2-2\operatorname{Re} z(x-y)\). With
+\(r=m/d\), \((\cos\omega)^{2m}=(k^2)^r\) is \(2^{-r}\). Lemma 3 now gives
+\[
+ 10G(Y)\ \ge\ \E\Var(f(L)\mid R)
+     \ge \frac{1-2^{-r}}4\ge\frac r8 .
+\]
+The last inequality is the chord bound for the concave function \(1-2^{-r}\) on \([0,1]\).
+\proofmark
+
+\block{binomial}{4.4\quad Walk entropy and matching upper bounds for a pair}
+Write \(h_j=H(S_j)\), with \(h_0=0\). Two elementary estimates used below are
+\begin{equation}\label{bin}
+ h_j-h_{j-1}\le 1/j,\qquad
+ M(j):=2^{-j}\binom{j}{\lfloor j/2\rfloor}\le\min\{1/2,1/\sqrt{j+1}\}
+ \quad(j\ge1).
+\end{equation}
+For the first, the increment equals \(I(\xi_j;S_j)\). By exchangeability the conditional
+mean of the sign \(\xi_j\) is \(S_j/j\). A sign of mean \(v\) has divergence from a fair
+sign at most \(v^2\), by \(\ln(1\pm v)\le\pm v\) and continuity. Average and use
+\(\E S_j^2=j\). For the second, \(M(j)=\max_x\Pr(S_j=x)\) by unimodality of binomial coefficients, \(M(0)=1\) and
+\(M(2i+2)=M(2i+1)=M(2i)(2i+1)/(2i+2)\). Induction uses
+\((2i+1)(2i+3)\le(2i+2)^2\). In particular \(h_j\ge-\ln M(j)\ge\tfrac12\ln(j+1)\).
+
+A constant shared slot costs \(I(L;R)=h_{a+d}-h_d\le a/d\). For a bound independent
+of \(a/d\), take \(b=\ceil{\sqrt d}\), \(C=\floor{L/b}\), and \(J=\floor{R/b}-C\).
+Then \(\E|J|\le1+\sqrt d/b\le2\), so pricing \(J\) under the mass function
+\(2^{-|j|}/3\) gives \(H(J)\le\ln12\). Now \(H(C\mid R)\le H(J)\), and the joint gap
+is \(I(L;R\mid C)\le H(J)+\ln b-h_d\le\ln24\), since each bin holds at most \(b\)
+integers. Explicitly,
+\(H(R\mid C)\le H(J)+H(R\mid J,C)\le H(J)+\ln b\), \(H(R\mid L,C)=h_d\),
+\(b\le2\sqrt d\), and the other singleton gap \(H(C\mid L)=0\).
+Thus the deterministic pair gap is at most \(\min\{a/d,\ln24\}\).
+\proofmark
+\parttitle{5}{Uniform bounds}{Relative and absolute guarantees for arbitrary schedules}
+\block{mass}{5.1\quad Schedule and atom estimates}
+Put \(t_0=0\), \(d_i=t_i-t_{i-1}\) and, for \(n\ge2\), define
+\[
+ r=\max_{2\le i\le n}\min\{t_{i-1}/d_i,1\},\qquad
+ B_n=2^{-n}(1+n\ln2).
+\]
+The largest adjacent ratio gives \(\es\ge r/80>0\) by \eqref{pair}.
+
+Checkpoint tuples are in bijection with their \(n\) independent block increments.
+Consequently \(p_*=\max_xp(x)=\prod_i M(d_i)\le2^{-n}\). For \(n\ge8\) we have the
+stronger \(p_*\le 2^{-n}r^2\). Indeed, if \(r<1\), each \(i=5,6,7,8\) satisfies
+\(d_i\ge t_{i-1}/r\ge4/r\). Those four factors in \eqref{bin} are at most \(\sqrt r/2\)
+each. The case \(r=1\) already follows.
+
+For \(n\ge8\), monotonicity of \(v(1+\ln(1/v))\) on \((0,1]\) now gives
+\[
+ B\le2^{-n}r^2(1+n\ln2+2\ln(1/r))\le rB_n .
+\]
+The second bound uses \(r\ln(1/r)\le1-r\) and \(1+n\ln2\ge2\).
+Indeed \(r(1+n\ln2)+2r\ln(1/r)\le r(1+n\ln2)+2(1-r)\le1+n\ln2\).
+Thus \(B/\es\le80B_n\) even along schedules with \(r\to0\).
+
+\block{ratioresult}{5.2\quad Uniform ratio}
+Divide \eqref{round} by \(\es\). For every \(\lambda>0\) and \(n\ge8\),
+\begin{equation}\label{ratio}
+ \frac{\ed}{\es}\le (1+\lambda)e^\lambda+\frac{\rho_n}{\lambda},
+ \qquad \rho_n=80n(\ln2) B_n .
+\end{equation}
+For \(2\le n\le9\), Lemma 1 gives the factor \(10\). For \(n\ge10\), \(\rho_n\) decreases because
+\(\rho_{n+1}/\rho_n\le(1+1/n)^2/2<1\). Taking \(\lambda=1\) gives
+\(2e+\rho_{10}<9.74<10\). In particular the same argument implies the weaker bounds
+with factors 16 and 40.
+For growing \(n\) take \(\lambda_n=\min\{1,\sqrt{\rho_n}\}\). On \([0,1]\), convexity gives
+\((1+\lambda)e^\lambda-1\le(2e-1)\lambda\). Once \(\rho_n\le1\), the ratio minus one
+is at most \(2e\sqrt{\rho_n}=O(n2^{-n/2})\). The lower bound follows by inclusion. \proofmark
+
+Rounding \eqref{ratio} upward at \(\lambda_n\) gives the following guarantees, including a relative loss below \(0.073\%\) at \(n=40\).
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Checkpoints \(n\)&10&15&20&30&40&50\\
+\midrule
+Upper bound on \(\ed/\es\)&9.732&3.172&1.402&1.01749&1.000723&1.0000282\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\block{tree}{5.3\quad Interval-tree construction}
+Use ordered leaves \(0,1,\ldots,n\), including the known origin. Every internal node
+\(v=[a,b]\) is split at a gap \(i\in\{a+1,\ldots,b\}\), giving children \([a,i-1]\)
+and \([i,b]\). Put \(D_v=t_b-t_a\) internally and \(D_v=1\) at leaves. There is a tree with
+\begin{equation}\label{treechoice}
+             \sum_{v\ {\rm internal}}\ln D_v\le\sum_{i=1}^n\ln d_i+n\ln4 .
+\end{equation}
+To see this, choose each split with probability \(d_i/D_v\). Each gap is used once, so the
+probability of a particular tree is \(\prod_i d_i/\prod_{v\ {\rm internal}}D_v\).
+There are at most \(4^n\) ordered shapes. Record internal nodes and leaves by a bit each
+in preorder and drop the forced final leaf. Some shape therefore has probability at least
+\(4^{-n}\), proving \eqref{treechoice}. Fix such a shape before observing the walk.
+
+For a node \(v=[a,b]\) put \(C_v=\floor{S_{t_a}/\sqrt{D_v}}\). Nodes containing 0 have
+constant value zero and are omitted. Each other node uses its interval as its address.
+Leaves store the exact observations. All unused slots are constant.
+
+If an integer \(J\) has \(\E|J|\le m\), then \(H(J)\le\ln(2e(1+m))\). Indeed, encode its
+sign and price its magnitude under the geometric law of mean \(m\), obtaining
+\(H(J)\le\ln2+\ln(1+m)+m\ln(1+1/m)\le\ln(2e(1+m))\) for \(m>0\).
+If \(m=0\), then \(J=0\) a.s. For an edge \(u\to v\) with \(v\) present, set
+\(\alpha=\sqrt{D_u/D_v}\ge1\). The residual \(J=C_v-\floor{\alpha C_u}\) has
+\(\E|J|\le3\alpha\). The two left endpoints are at most \(D_u\) steps apart, contributing
+at most \(\sqrt{D_u}/\sqrt{D_v}=\alpha\) by Cauchy--Schwarz. Rounding the parent's value
+costs at most \(\alpha\) and the final floors cost at most one. Hence
+\[
+ w_v\le H(C_v\mid C_u)\le H(J)\le\ln(8e)+\tfrac12\ln(D_u/D_v).
+\]
+Summing \(\ln(D_u/D_v)\) over all edges counts each internal \(\ln D_v\) once, plus an
+extra \(\ln D_{\rm root}\). The omitted path to leaf 0 subtracts exactly that extra term.
+There are at most \(2n\) edges. Since \(H(X)=\sum_i h_{d_i}\ge\tfrac12\sum_i\ln d_i\),
+\eqref{treechoice} gives \(e_Y(I)\le n[2\ln(8e)+\ln2]\).
+
+\emph{Every query.} For each active internal \(v\), choose \(i\in v\cap K\). The difference
+\(C_v-\floor{X_i/\sqrt{D_v}}\) has expected absolute value at most two. Thus
+\(H(C_v\mid X_K)\le\ln(6e)\). Active leaves are known. Using \eqref{split} with at most
+\(n\) internal nodes gives \(G(Y)\le n[2\ln(8e)+\ln2+\ln(6e)]<10n\).
+\proofmark
+
+\block{absresult}{5.4\quad Uniform additive error}
+For \(n=1\) define \(B_1=(1+\ln2)/2\) as well. For every schedule \(B\le B_n\) because \(p_*\le2^{-n}\). Use \eqref{round} with
+\(\lambda=\sqrt{B_n\ln2/50}\le1\). Since \((1+\lambda)e^\lambda-1\le5\lambda\) and
+\(\es\le\ed<10n\), we obtain
+\begin{equation}\label{additive}
+ 0\le\ed-\es\le50n\lambda+nB_n(\ln2)/\lambda
+     =2n\sqrt{50B_n\ln2}<12n\sqrt{B_n}.
+\end{equation}
+This is \(O(n^{3/2}2^{-n/2})\) uniformly, even when the last observation time grows
+arbitrarily fast with \(n\).
+
+\parttitle{6}{Equally spaced times}{Linear growth on a regular grid}
+\block{linear}{6.1\quad Theorem 5} For every positive integer \(d\) and \(X_i=S_{id}\),
+\[
+       \frac{\lfloor n/3\rfloor}{1080}\le\es(X)\le\ed(X)\le n\ln6
+       \qquad\text{in nats}.
+\]
+In particular, both gaps are \(\Theta(n)\) as \(n\) grows, uniformly over \(d\).
+
+Let \(m=\floor{n/3}\). The lower bound is immediate if \(m=0\). In each full block let
+\(D_i=X_{3i}\), with \(D_0=0\), and write \(D=(D_1,\ldots,D_m)\). Use one query for
+the first positions and all block endpoints, and another for the second positions and all
+block endpoints. Their union is the third query. The unused tail may be ignored because
+all three queries are allowed in the full model.
+Translate the queried positions to \(L_i=X_{3i-2}-D_{i-1}\) and \(R_i=X_{3i-1}-D_{i-1}\).
+Given \(D\), this change is invertible. Conditional on \(D\), the pairs \((L_i,R_i)\) are
+independent across \(i\). The steps in the blocks were independent, and conditioning on
+the endpoints fixes just the separate block sums \(D_i-D_{i-1}\).
+
+\block{tensorresult}{6.2\quad Tensorization}
+Let \(L=(L_i)_{i=1}^m\), \(R=(R_i)_{i=1}^m\), and take the common slots \(W\) from §3.5.
+Use \(W_i=(W,L_{<i},R_{>i})\), where subscripts select earlier and later blocks. Then
+\begin{equation}\label{tensor}
+\begin{aligned}
+ \sum_i I(L_i;W_i\mid R_i,D)&\le I(L;W\mid R,D),\\
+ \sum_i I(R_i;W_i\mid L_i,D)&\le I(R;W\mid L,D),\\
+ \sum_i I(L_i;R_i\mid W_i,D)&\le I(L;R\mid W,D).
+\end{aligned}
+\end{equation}
+For the first line, \(\sum_iH(L_i\mid R_i,D)=H(L\mid R,D)\) by conditional independence.
+In each subtracted entropy \(H(L_i\mid R_i,D,W_i)\), conditioning additionally on \(R_{<i}\)
+can only decrease it. The resulting sum is \(H(L\mid R,D,W)\) by the chain rule.
+Reverse the order and interchange \(L,R\) for the second line. For the third, expand
+\(I(L;R\mid W,D)\) first in increasing \(L\)-order, then in decreasing \(R\)-order.
+This gives \(\sum_{i,j} I(L_i;R_j\mid W,D,L_{<i},R_{>j})\).
+Discard nonnegative off-diagonal terms to get the left side.
+
+Each right side of \eqref{tensor} is at most \(g\) by \eqref{charges}. Applying Lemma 3 in
+each block therefore gives, for any choices \(|z_i|\le1\) with \(z_i=z_i(R_i,D)\),
+\begin{equation}\label{budget}
+ \sum_{i=1}^m\E\Var\big(\E[z_i\mid L_i,D]\mid R_i,D\big)\le10g .
+\end{equation}
+
+\block{swaps}{6.3\quad Two exchanges per bridge}
+In one block denote its three successive independent \(d\)-step increments by \(A,B,C\).
+Then \(L_i=A\), \(R_i=A+B\), and the endpoint displacement is \(A+B+C\). Choose a
+frequency \(\omega\) with \(k=(\cos\omega)^d=1/\sqrt3\), write
+\(z(x)=e^{\ii\omega x}\), and take \(z_i=z(R_i)\). Let
+\(u(s)=\E[z(B)\mid B+C=s]\). Independence of the other blocks gives
+\[
+             h=\E[z_i\mid L_i,D]=z(A)u(B+C).
+\]
+Interchanging \(A,B\) preserves \(R_i,D\). The resulting \(h'=z(B)u(A+C)\) has the same
+conditional law as \(h\) given \(R_i,D\). Centering at their common conditional mean and
+testing the difference against the unit phase \(\overline{z(A)}\) gives
+\[
+ 4\E\Var(h\mid R_i,D)\ge\E|h-h'|^2
+       \ge\big|\E[(h-h')\overline{z(A)}]\big|^2
+       = k^2\big(1-\E|u(B+C)|^2\big)^2 .
+\]
+Indeed, the first cross moment is \(\E u(B+C)=k\). In the second, \(z(B)\) factors out
+with mean \(k\), and conditioning on \(A+C\) gives
+\(\E[\overline{z(A)}\mid A+C]=\overline{u(A+C)}\).
+
+Now interchange \(B,C\), keeping their sum fixed. The same centering argument yields
+\[
+ 4(1-\E|u(B+C)|^2)=4\E\Var(z(B)\mid B+C)
+ \ge \E|z(B)-z(C)|^2=2(1-k^2).
+\]
+Hence \(1-\E|u|^2\ge1/3\) and each variance is at least \((1/3)(1/3)^2/4=1/108\).
+Equation \eqref{budget} gives \(g\ge m/1080\), proving the lower bound for every model.
+
+\block{gridupper}{6.4\quad One shared slot suffices for the upper bound}
+For \(n=1\) the gap is zero. Otherwise let \(b=\floor{\sqrt d}\) and
+\(J_i=\floor{(S_{id}+v)/(2b)}\) for a fixed integer \(v\in\{0,\ldots,2b-1\}\).
+Then \(J_0=0\). Averaging over the possible offsets, two integer positions \(x,y\) differ
+in bin index by \(|x-y|/(2b)\) on average in absolute value, since each intervening unit
+step crosses a boundary for exactly one offset. Thus some fixed \(v\) satisfies
+\(\sum_i\E|J_i-J_{i-1}|\le n\sqrt d/(2b)\le n\).
+
+Store the entire vector \(J=(J_1,\ldots,J_n)\) at the top and keep raw singletons.
+Price each bin increment under \(2^{-|j|}/3\) to get \(H(J)\le n\ln3+n\ln2=n\ln6\).
+Indeed \(J_0=0\) makes the increment vector equivalent to \(J\), and each increment \(Z\) costs at most
+\(\ln3+\E|Z|\ln2\) by cross-entropy.
+Known parity leaves at most \(b\) possible positions per bin. For any \(K\), its successive
+increments have lengths at least \(d\), so \eqref{bin} gives \(H(X_K)\ge |K|\ln b\). Indeed,
+for \(K=\{i_1<\dots<i_k\}\), \(i_0=0\), we have
+\(H(X_K)=\sum_{j=1}^k h_{(i_j-i_{j-1})d}\) by independence of the increments.
+Consequently \(e_Y(K)=H(J)+\sum_{i\in K}H(X_i\mid J)-H(X_K)\le n\ln6\).
+\proofmark
+
+\parttitle{7}{Limit and open problems}{Limit per observation, dependencies and future directions}
+\block{limit}{7.1\quad Common limit at fixed spacing}
+For fixed \(d\), write \(a_j\) for either optimum with \(j\) checkpoints. Concatenating
+two independent blocks gives
+\[
+                       a_{m+n}\le a_m+a_n+H(S_{md}).
+\]
+Indeed, keep the first block's model and use an independent model for the second block's
+positions relative to \(S_{md}\). Put \(S_{md}\) at the new top address so every later position
+can be reconstructed. Existing slot costs can only decrease under the extra conditioning.
+Let \(A,B\) index the two query parts locally, let \(V_j=S_{(m+j)d}-S_{md}\), and let \(X^{(1)}\)
+be the first block. Using independence of \(V\) and \(X^{(1)}\),
+\[
+H(X^{(1)}_A,(S_{md}+V_j)_{j\in B})\ge H(X^{(1)}_A)+H((S_{md}+V_j)_{j\in B}\mid X^{(1)})
+=H(X^{(1)}_A)+H(V_B).
+\]
+Each old address is included within its own block, and all unassigned slots are constant.
+The combined model is a function of the entire tuple whenever both component models are deterministic.
+Use zero for empty query parts and take infima, with independent conditional sampling for stochastic blocks.
+
+Write \(N=qm+s\), \(1\le s\le m\). Repeatedly splitting off the first \(m\) positions gives
+\(a_N\le q(a_m+H(S_{md}))+a_s\). For fixed \(m,d\), \(a_s\le m\ln6\) and \(q/N\to1/m\), whence
+\(\limsup_N a_N/N\le(a_m+H(S_{md}))/m\). Let \(m\) tend to infinity along a subsequence
+attaining the lower limit. Since \(H(S_{md})\le\ln(md+1)=o(m)\), the limit exists.
+By \eqref{additive} and Theorem 5 it is common to both classes and belongs to
+\([1/3240,\ln6]\).
+\proofmark
+
+\block{dependencies}{7.2\quad Proof dependencies}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item §§1.4--1.5 and §2.1 give exact separation without any bound on the alphabet of the shared label.
+\item §§2.2--2.3 and §§3.1--3.4 apply to any finite law. For \(n\ge2\), each normalized coupling and each positive
+\(\lambda\), there exists one table satisfying \eqref{individual} for every query.
+Taking the infimum only after maximizing yields \eqref{round}.
+\item §§3.5--4.2 apply to every admissible coupling. Section 4.3 uses the walk law. The estimate \eqref{pair} lower-bounds the optimum of a full
+schedule using a pair, without restricting the other slots to that pair.
+\item Sections 5.1--5.2 combine \eqref{bin}, \eqref{pair} and \eqref{round} for the ratio. §§5.3--5.4 use only the atom bound, the tree and
+\eqref{round} for the additive error. Multiplying the ratio estimate by a linear bound alone loses a factor \(\sqrt n\).
+\item §6 uses \eqref{charges}, \eqref{predict} and \eqref{bin}. Only the limit proof fixes \(d\) and invokes \eqref{additive}.
+\end{itemize}
+\block{scope}{7.3\quad Scope}
+The table may have one row per supported tuple, with an alphabet at the top large enough to encode the entire tuple.
+The estimates compare infima of worst gaps. They imply neither an efficient search algorithm nor correspondence
+of individual latent variables. The interval construction controls the aggregate score for its own topology.
+\block{open}{7.4\quad Open questions}
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Determine \(C_*=\sup_{n\ge2,\ 1\le t_1<\cdots<t_n}\ed/\es\).
+The two-step example and §5.2 give \(1/h_2(1/4)=1.2326229\ldots\le C_*\le10\).
+Is the two-step schedule extremal? Is the uniform decay rate in §5.2 sharp?
+\item Compute \(c(d)=\lim_n \es(S_d,\dots,S_{nd})/n\) and characterize its dependence on \(d\).
+Does \(c(d)\) converge as \(d\to\infty\)? The entropy penalty for joining blocks does not give uniform convergence in \(d\).
+\item Establish comparable rounding bounds under an alphabet bound or a fixed admissible address family.
+Can the table be found efficiently without enumerating all \(2^n-1\) requests?
+\item Determine which additional hypotheses imply information-theoretic correspondence between near-optimal
+latent variables, e.g. bounds on the conditional entropy of a slot given selected slots of another model.
+\end{enumerate}
+\block{credit}{7.5\quad Attribution}
+The conditioned score and correspondence programme come from \citekey{e}{E1} and \citekey{e2}{E2}.
+The decomposition in §1 follows \citekey{a}{A} and \citekey{b}{B1}. The finite-law comparison
+question, singleton reduction and concavity observation are in \citekey{bn}{B2}. The
+dominant-label proof in §2 adapts the strategy in Note 01, §§2--3. Sections 2--3 use
+the factorization from \citekey{b}{B1} and the probabilistic method of randomized rounding
+\citekey{rt}{RT}. Conditional resampling has related uses in natural-latent analysis
+\citekey{wl}{WL}. All estimates specific to the results here are derived in the text.
+{\small\setlength{\parskip}{3.5pt}
+\refitem{e}{E1}{Sam Eisenstat. \href{https://www.sameisenstat.net/doc/condensation.pdf}{\emph{Condensation: A Theory of Concepts}}. 2025, §§5--6.}
+\refitem{e2}{E2}{Sam Eisenstat. \href{https://www.lesswrong.com/posts/89GJeixwhFHLWxNbX/research-directions-in-condensation-varieties-of-objectivity}{\emph{Research directions in condensation: varieties of objectivity}}. 28 July 2026, §§1.2.2 and 1.3.}
+\refitem{a}{A}{David Ayala. \emph{Notes: perfect condensation is rare}. Unpublished notes, 30 November 2026, Proposition 3.2(4).}
+\refitem{b}{B1}{Satya Benson. \href{https://satyabenson.com/writing/condensation-conditions-conditioned-score}{\emph{Relating Almost Perfect Condensation Conditions and the Conditioned Score}}. July 2026, §2.}
+\refitem{bn}{B2}{Satya Benson. \emph{Condensation results to compare with David's and Siddharth's notes}. Unpublished compilation, December 2026. Note 01, §§0, 2--3 and 9, and Note 07, §8.}
+\refitem{rt}{RT}{Prabhakar Raghavan and Clark D. Thompson. \href{https://doi.org/10.1007/BF02579324}{Randomized rounding: a technique for provably good algorithms and algorithmic proofs}. \emph{Combinatorica} 7 (1987), 365--374.}
+\refitem{wl}{WL}{John Wentworth and David Lorell. \href{https://www.lesswrong.com/posts/NHKCtSXgFieDAyWt2/calculating-natural-latents-via-resampling}{\emph{Calculating Natural Latents via Resampling}}. 6 June 2024.}
+}
+
+\parttitle{A}{Earlier proof}{Alternative proofs from the earlier factor-40 argument}
+\small\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+Here we prove \(\es\le\ed\le40\es\) for all fair-walk schedules independently of Theorem 2 and Lemma 3. Use §§1.2--1.5, §2.2, §3.5, the Pinsker inequality proved in §4.1, §4.2 and the binomial estimate
+\eqref{bin}. All entropies here are in nats. We use primes on constants distinct from the main argument.
+\block{olderround}{A.1\quad Truncated rounding for finite laws}
+For \(B'=\max_{x:p(x)>0}p(x)(2+\ln(1/p(x)))\), one has \(\ed\le9\es+nB'\).
+The case \(n=1\) is trivial. Fix the normalized model of §2.2.
+For each $x$ of positive mass,
+put $a_x=\E_P(\ell_I\mid X=x)$. Draw $f(x)$ from $P(U\mid X=x)$
+conditioned on $\ell_I\le2a_x$. This retains probability at least $1/2$
+by Markov's inequality, including the case $a_x=0$. Draws for distinct
+$x$ are independent. A single realization of all these choices is a
+deterministic table. Define
+\[
+ s_x=\ln\frac{p(x)}{q(x)},\qquad
+ c_x=2a_x+s_x\mathbf 1_{\{s_x>2\}},\qquad b'_x=2+\ln(1/p(x)).
+\]
+On $s_x>2$ one has $p(x)s_x\le2[p(x)s_x-p(x)+q(x)]$.
+The bracket is nonnegative on every atom and sums over the full alphabet
+to $D(p\Vert q)$, using the usual zero-mass convention.
+By \eqref{ref}, $\sum_xp(x)c_x\le 2\E_P\ell_I+2D(p\Vert q)\le 2g$. The weaker bound $4g$ suffices below.
+
+The active joint mass is at least the mass of the entire assignment.
+Since $q_K(x_K)\le1$, this gives
+\[
+ \ell_K(x,u)\le -\ln Q(X=x,U=u)=\ell_I(x,u)+\ln(1/q(x)).
+\]
+Consequently $\ell_K(x,f(x))\le c_x+b'_x$ for every selected row.
+For each $K$, let $V_{K,x}=p(x)(\ell_K(x,f(x))-c_x)_+$ with
+$v_+=\max(v,0)$. The variables for fixed $K$ are independent over $x$,
+belong to $[0,B']$, and satisfy
+\[
+   \sum_x\E V_{K,x}\le 2\E_P\ell_K\le 2g .
+\]
+The first inequality follows because the conditional sampling law
+increases the expectation of any nonnegative function by at most a factor
+of two at each $x$.
+
+For $0\le v\le B'$, convexity gives
+$\exp(v/B')\le1+(\mathrm e-1)v/B'$. Independence and $1+z\le\exp z$
+then give $\E\exp(\sum_x V_{K,x}/B')\le\exp(2(\mathrm e-1)g/B')$.
+Thus the probability that $\sum_xV_{K,x}$ exceeds
+$2(\mathrm e-1)g+nB'\ln 2$ is at most $2^{-n}$ for any one $K$.
+There are $2^n-1$ nonempty queries, so some table satisfies all their
+bounds at once. Using \eqref{cross} and $\ell_K\le c_x+V_{K,x}/p(x)$
+at this table gives
+\[
+ e_f(K)\le g+4g+2(\mathrm e-1)g+nB'\ln 2\le9g+nB' .
+\]
+Taking the infimum proves the claim.
+\proofmark
+\block{oldtv}{A.2\quad Alternating conditional draws}
+Take two checkpoints \(L=S_a,R=S_{a+d}\), \(a,d\ge1\), of any model with gap \(g\). By \eqref{charges} with constant \(D\), their common slots
+\(W\) satisfy \(H(W\mid L),H(W\mid R),I(L;R\mid W)\le g\).
+Let $\mu$ be the law of $(L,R)$. Draw $L\to R\to L'\to R'$ with alternating
+conditional kernels from $\mu$, starting with its $L$-marginal. Let $\nu$
+be the law of $(L,R')$. Set $\delta=\sqrt{g/2}$. Compare this process to
+drawing $W$ once and then $L,R,L',R'$ independently given $W$, using
+the corresponding original one-side conditional laws. Both processes
+can start with the same joint $(W,L)$. The actual process ignores $W$.
+For a forward transition the expected kernel discrepancy under the
+comparison process is at most
+\[
+\begin{split}
+\E_{W,L}\TV(P_{R|W},P_{R|L})
+ &\le \sqrt{I(R;L\mid W)/2}+\sqrt{I(R;W\mid L)/2}\\
+ &\le 2\delta .
+\end{split}
+\]
+This uses the intermediate kernel $P_{R|W,L}$, Pinsker's inequality,
+Jensen's inequality and \eqref{charges}. The same bound holds in reverse.
+Replace the three transitions one at a time, keeping the comparison prefix
+and the actual suffix. The prefix has the original $(W,L)$ or $(W,R)$
+marginal, and a common suffix contracts total variation. This costs at most
+$6\delta$. The comparison endpoint law differs from $\mu$ by at most
+$\sqrt{I(L;R\mid W)/2}\le\delta$, by conditioning on $W$. Hence
+\begin{equation}\label{tv}
+     \TV(\mu,\nu)\le 7\sqrt{g/2}.
+\end{equation}
+
+
+\block{oldpairtest}{A.3\quad Quadratic pair obstruction}
+Choose $0<\theta<\pi/2$ such that $k=(\cos\theta)^d=1/2$. Write
+$z(l)=\exp(\mathrm i\theta l)$, where $\mathrm i^2=-1$.
+Since the walk advances by $d$ independent signs,
+$\E[z(R)\mid L]=k z(L)$. The expected value of
+$\cos(\theta(R-L))$ under $\mu$ is $k$. Under $\nu$ it is
+$k\,\E|\E[z(L)\mid R]|^2$, since $L,L'$ are independent with the same
+law given $R$. Their difference is
+\[
+ k\,\E\operatorname{Var}(z(L)\mid R),
+ \qquad \operatorname{Var}(Z)=\E|Z-\E Z|^2 .
+\]
+To bound the variance from below, exchange $m=\min(a,d)$ of the increments
+before time $a$ with $m$ of the increments after it. This preserves $R$.
+The new value $\widetilde L$ has the same conditional law given $R$ as $L$.
+Center both complex variables at their common conditional mean, then use
+$|u-v|^2\le2|u|^2+2|v|^2$. The exchanged sums are independent, giving
+\[
+ 4\E\operatorname{Var}(z(L)\mid R)
+ \ \ge\ \E|z(L)-z(\widetilde L)|^2
+ \ =\ 2\bigl(1-(\cos\theta)^{2m}\bigr).
+\]
+Set $r=\min(a/d,1)$. The difference of expectations is at least
+$(1-4^{-r})/4$. A real test function bounded by one has difference
+of expectations at most $2\TV(\mu,\nu)$. Concavity of $1-4^{-r}$ on
+$[0,1]$ gives $1-4^{-r}\ge3r/4$. Combining with \eqref{tv} yields
+\begin{equation}\label{oldpair}
+    g\ \ge\ 2(3r/224)^2\ \ge\ r^2/3000 .
+\end{equation}
+
+\block{oldratio}{A.4\quad The earlier uniform constant}
+For \(n=1\) both gaps vanish. For $2\le n\le39$, Lemma 1 suffices. For $n\ge40$ put $t_0=0$,
+$d_i=t_i-t_{i-1}$ and $r=\max_{2\le i\le n}\min(t_{i-1}/d_i,1)$.
+By \eqref{oldpair}, $\es\ge r^2/3000$.
+The checkpoint tuple determines the independent increments over the
+$n$ gaps and conversely. Its largest atom $p_*$ is $\prod_i m(d_i)$,
+where $m(d)=2^{-d}\binom d{\lfloor d/2\rfloor}\le\min(1/2,1/\sqrt{d+1})$
+for $d\ge1$. The square-root bound follows by induction using
+$m(2j+2)=m(2j+1)=m(2j)(2j+1)/(2j+2)$ and $m(0)=1$.
+If $r<1$, all $d_i$ for $i\ge2$ are at least $1/r$.
+Bound eight such factors by $\sqrt r$ and each remaining factor by $1/2$.
+The same estimate for $r=1$ uses $m(d_i)\le1$. Thus
+$\sqrt{p_*}\le 2^{-(n-8)/2} r^2$. Since
+$p(2+\ln(1/p))\le2\sqrt p$ for $0<p\le1$ (put $p=e^{-2u}$ and use $1+u\le e^u$), §A.1 gives
+\[
+ \ed\le\bigl(9+6000n\,2^{-(n-8)/2}\bigr)\es
+ \le\bigl(9+6000\cdot40/65536\bigr)\es<13\es.
+\]
+The exponential factor times $n$ decreases for $n\ge40$. Together the two
+cases prove the theorem. The lower inequality follows from inclusion of
+the deterministic model class in the stochastic class. \proofmark
+
+\end{document}

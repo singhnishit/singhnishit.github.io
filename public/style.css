@@ -65,27 +65,17 @@ h1 .pronouns {
     font-weight: 50;
 }
 
-.header-right a {
+a {
     color: var(--text);
     text-decoration: underline;
+}
+
+.header-right a {
     text-decoration-thickness: 1px;
 }
 
-.header-right a:hover {
-    color: var(--link);
-}
-
-a {
-    color: var(--link);
-    text-decoration: underline;
-}
-
-a:visited {
-    color: var(--link-visited);
-}
-
 a:hover {
-    color: var(--link-hover);
+    text-decoration-thickness: 2px;
 }
 
 /* Divider */
@@ -360,6 +350,17 @@ h2 {
     font-size: 13px;
 }
 
+/* Only the links to the work below an entry's metadata use the accent. */
+.item-content > a,
+.entry-links a {
+    color: var(--link);
+}
+
+.item-content > a:hover,
+.entry-links a:hover {
+    color: var(--link-hover);
+}
+
 /* Make it responsive for mobile */
 @media (max-width: 768px) {
     .container {
@@ -550,15 +551,6 @@ h2 {
     margin: 0;
 }
 
-.blog-pinned-title a {
-    color: var(--text);
-    text-decoration: none;
-}
-
-.blog-pinned-title a:hover {
-    text-decoration: underline;
-}
-
 .blog-pinned-meta {
     color: var(--muted);
     font-family: "JetBrains Mono", monospace;
@@ -648,11 +640,6 @@ h2 {
     margin: 0 0 14px;
 }
 
-.blog-post-body a {
-    color: var(--text);
-    text-decoration: underline;
-}
-
 .blog-post-body blockquote {
     border-left: 2px solid var(--text);
     margin: 16px 0;
@@ -687,11 +674,6 @@ h2 {
     font-size: 12px;
     font-weight: 300;
     letter-spacing: -0.5px;
-}
-
-.blog-back-link a {
-    color: var(--link-strong);
-    text-decoration: underline;
 }
 
 /* Dynamic Sidenotes */
@@ -743,6 +725,15 @@ h2 {
     /* Hide default footnotes at bottom */
 }
 
+/* The notes already start with [n]. Keep lists within a note numbered. */
+.footnotes > ol {
+    padding-inline-start: 0;
+    list-style: none;
+}
+.footnotes > ol > li::marker {
+    content: "";
+}
+
 /* Keep the accessible label without a visible heading above the notes. */
 .footnotes > .sr-only {
     position: absolute;
@@ -768,9 +759,6 @@ h2 {
     }
     .footnotes:has(.katex-display) > ol > li:not(:has(.katex-display)) {
         display: none;
-    }
-    .footnotes:has(.katex-display) > ol {
-        padding-left: 24px;
     }
     .footnotes:has(.katex-display) > ol > li {
         scroll-margin-top: 20px;
@@ -898,7 +886,6 @@ a {
         font-size: 12px;
         overflow-wrap: anywhere;
     }
-    .footnotes ol { padding-left: 24px; }
     .footnotes li { margin-bottom: 16px; scroll-margin-top: 20px; }
     .blog-intro-right {
         position: static;
@@ -941,6 +928,37 @@ a {
 .blog-post-body .katex::-webkit-scrollbar,
 .blog-post-body .katex-display::-webkit-scrollbar {
     display: none;
+}
+
+/* Keep the article's tight tracking out of KaTeX's own typesetting. */
+.blog-post-body :is(.footnotes, .sidenote):has(.katex) {
+    line-height: 1.85;
+    letter-spacing: -0.2px;
+    text-align: left;
+}
+.blog-post-body :is(.footnotes, .sidenote) .katex {
+    letter-spacing: normal;
+    word-spacing: normal;
+    padding-block: 0;
+}
+.blog-post-body :is(.footnotes, .sidenote) :not(.katex-display) > .katex {
+    font-size: 1.15em;
+}
+.blog-post-body .footnotes .katex-display {
+    margin: 1.1em 0 !important;
+    padding-block: 0.3em;
+}
+.blog-post-body .footnotes > ol > li:has(.katex) {
+    margin-bottom: 2em;
+}
+.blog-post-body .footnotes > ol > li:has(.katex) > p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 360px) {
+    .blog-post-body .footnotes .katex-display .katex {
+        font-size: 1.15em !important;
+    }
 }
 
 /* Fill the artwork thumbnail without letterboxing inside its border. */

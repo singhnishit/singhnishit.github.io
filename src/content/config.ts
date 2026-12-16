@@ -90,6 +90,10 @@ const blogCollection = defineCollection({
     readTime: z.string().optional(),
     pinned: z.boolean().default(false),
     context: blogContext.optional(),
+    sources: z.array(z.object({
+      label: z.string().trim().min(1),
+      url: z.string().regex(/^\/(?!\/)\S+$/, 'Place your source file in public/ and use a path starting with /'),
+    })).default([]),
     aiDisclosure: z.array(z.object({
       icon: z.enum(['fingerprint', 'seven-finger-hand']),
       text: z.string().trim().min(1),

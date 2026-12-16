@@ -45,6 +45,22 @@ links:
 
 Replace the example URLs with the actual destinations. Existing `link` and `linkLabel` fields still work and appear before `links`, so you can keep your current arXiv link and add just the conference link. Alternatively, move both into `links` and remove the old fields to avoid repeating a link.
 
+## Blog source downloads
+
+Put the files for a post in `public/sources/`, in a folder named after the post. Add a `sources` list between the two `---` lines at the top of the Markdown file. For example, `src/content/blog/11_abstractions.md` uses
+
+```yaml
+sources:
+  - label: "Complete proofs (PDF)"
+    url: "/sources/11_abstractions/walk-proofs.pdf"
+  - label: "LaTeX source (.tex)"
+    url: "/sources/11_abstractions/walk-proofs.tex"
+```
+
+The arrow downloads the first file. Hover over it or tap the **!** to see all the downloads. Each file has a direct link in the HTML, so readers and agents can fetch it without running JavaScript.
+
+To add a download, copy the new file into the same folder and append a `label` and `url` pair. Omit `public` from the URL. To update a file at its existing link, replace it under the same name. Publish the files along with the post. Only include files you want to make public.
+
 ## Adding talks
 
 PDF slides live in `public/assets/talks/slides/`. To link one, use its site-relative path, for example `url: "/assets/talks/slides/analogy.pdf"`. The same link works in the local preview and on the published site. Replace the PDF file to update a deck without changing its link.

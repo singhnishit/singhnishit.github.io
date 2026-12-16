@@ -48,7 +48,7 @@ const otherSeriesPosts = welfareSeriesSlugs
         </div>
 
         {post.data.context && <BlogContext context={post.data.context} />}
-        <AIDisclosure entries={post.data.aiDisclosure} />
+        <AIDisclosure entries={post.data.aiDisclosure} sources={post.data.sources} />
 
         {otherSeriesPosts.length > 0 && (
             <nav class="series-related" aria-label="Other posts in this series">
@@ -82,11 +82,7 @@ const otherSeriesPosts = welfareSeriesSlugs
                 const fnElement = document.getElementById(fnId);
                 if (fnElement) {
                     // Display equations need the full article width, not a 213px margin.
-                    if (fnElement.querySelector('.katex-display')) {
-                        // Preserve numbering when text-only notes are hidden on desktop.
-                        fnElement.setAttribute('value', String(Array.from(fnElement.parentElement!.children).indexOf(fnElement) + 1));
-                        return;
-                    }
+                    if (fnElement.querySelector('.katex-display')) return;
                     const sidenote = document.createElement("div");
                     sidenote.className = "sidenote";
                     if (sidenoteCount % 2 === 0) sidenote.classList.add("right");
@@ -99,14 +95,6 @@ const otherSeriesPosts = welfareSeriesSlugs
                     // Remove the backref link (↩)
                     const backref = sidenote.querySelector("[data-footnote-backref]");
                     if (backref) backref.remove();
-
-                    // Prefix with asterisk inside the p tag so it stays inline
-                    const pInside = sidenote.querySelector("p");
-                    if (pInside) {
-                        pInside.innerHTML = "* " + pInside.innerHTML;
-                    } else {
-                        sidenote.innerHTML = "* " + sidenote.innerHTML;
-                    }
 
                     // Find the parent paragraph and make it relative to anchor the absolute sidenote
                     const p = ref.closest("p, blockquote, li") as HTMLElement;

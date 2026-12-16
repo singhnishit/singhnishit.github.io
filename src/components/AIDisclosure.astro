@@ -1,16 +1,24 @@
 ---
 interface Props {
   entries: { icon: 'fingerprint' | 'seven-finger-hand'; text: string }[];
+  sources: { label: string; url: string }[];
 }
-const { entries } = Astro.props;
+const { entries, sources } = Astro.props;
+const files = sources.map(({ label, url }) => {
+  const path = url.split(/[?#]/, 1)[0];
+  const name = decodeURIComponent(path.slice(path.lastIndexOf('/') + 1));
+  return { label, name, href: import.meta.env.BASE_URL + url.slice(1) };
+});
+const primary = files[0];
+const label = entries.length ? (primary ? 'AI use disclosure and source files' : 'AI use disclosure') : 'Source files';
 const icons = {
   fingerprint: { src: 'assets/fingerprint.png', name: 'Fingerprint' },
   'seven-finger-hand': { src: 'assets/seven-finger-hand.svg', name: 'Seven-finger hand' },
 };
 ---
 
-{entries.length > 0 && (
-  <aside class="ai-disclosure" aria-label="AI use disclosure">
+{(entries.length > 0 || primary) && (
+  <aside class="ai-disclosure" aria-label={label}>
     <div class="disclosure-icons">
       {entries.map((entry, index) => (
         <ai-disclosure-item>
@@ -25,6 +33,31 @@ const icons = {
           </div>
         </ai-disclosure-item>
       ))}
+      {primary && (
+        <ai-disclosure-item>
+          <div class="source-control">
+            <a class="disclosure-icon source-download" href={primary.href} download
+              aria-label={'Download ' + primary.label} aria-describedby="post-source-files">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 14.5V41.5 M20.5 30 32 41.5 43.5 30 M14.7 49.3H49.3" />
+              </svg>
+            </a>
+            <button class="source-toggle" type="button" aria-label="Show source files"
+              aria-controls="post-source-files" aria-expanded="false">
+              <span class="question-mark" aria-hidden="true">!</span>
+            </button>
+          </div>
+          <nav id="post-source-files" class="disclosure-tooltip source-links" aria-label="Source files">
+            Click the arrow to download a concise, agent-friendly account of the mathematics behind this post.<br />
+            {files.map((file, index) => (
+              <Fragment>
+                {' '}<span class="source-file"><a href={file.href} download title={file.label}><em>{file.name}</em></a>{index === files.length - 1 ? '.' : ','}</span>
+              </Fragment>
+            ))}
+          </nav>
+        </ai-disclosure-item>
+      )}
     </div>
   </aside>
 )}
@@ -34,7 +67,7 @@ const icons = {
     private cleanup?: () => void;
     connectedCallback() {
       const button = this.querySelector('button');
-      const tooltip = this.querySelector<HTMLElement>('[role="tooltip"]');
+      const tooltip = this.querySelector<HTMLElement>('.disclosure-tooltip');
       if (!button || !tooltip) return;
       let hovered = false;
       let pinned = false;
@@ -44,6 +77,8 @@ const icons = {
         tooltip.hidden = !open;
         button.setAttribute('aria-expanded', String(open));
       };
+      // The file links remain visible when JavaScript is disabled.
+      render();
       const controller = new AbortController();
       const options = { signal: controller.signal };
       const activate = () => this.dispatchEvent(new Event('ai-disclosure-activate', { bubbles: true }));
@@ -56,7 +91,10 @@ const icons = {
       }, options);
       this.addEventListener('pointerleave', () => { hovered = false; render(); }, options);
       this.addEventListener('focusin', () => { activate(); dismissed = false; render(); }, options);
-      this.addEventListener('focusout', () => queueMicrotask(render), options);
+      this.addEventListener('focusout', (event) => {
+        // Keep the links visible while focus moves from the button into the list.
+        if (!this.contains(event.relatedTarget as Node | null)) queueMicrotask(render);
+      }, options);
       button.addEventListener('click', () => {
         pinned = !pinned;
         dismissed = !pinned;
@@ -64,6 +102,7 @@ const icons = {
       }, options);
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
+          if (tooltip.contains(document.activeElement)) button.focus();
           pinned = false;
           dismissed = true;
           render();
@@ -131,7 +170,27 @@ const icons = {
     font: 10px/1 'JetBrains Mono', monospace;
     z-index: 1;
   }
-  .disclosure-icon:focus-visible { outline: 2px solid var(--link-strong); outline-offset: 3px; }
+  .source-control { position: relative; }
+  .source-download { cursor: pointer; }
+  .source-download svg { display: block; width: 100%; height: 100%; }
+  .source-toggle {
+    position: absolute;
+    top: -10px;
+    right: -9px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .source-toggle .question-mark { top: 5px; right: 5px; font: bold 12px/1 sans-serif; }
+  .disclosure-tooltip.source-links { white-space: normal; }
+  .source-file { display: inline-block; max-width: 100%; }
+  .source-file a { text-underline-offset: 2px; }
+  ai-disclosure-item:not(:defined) .source-links { position: static; }
+  .disclosure-icon:focus-visible, .source-toggle:focus-visible { outline: 2px solid var(--link-strong); outline-offset: 3px; }
   .disclosure-tooltip {
     position: absolute;
     top: 100%;

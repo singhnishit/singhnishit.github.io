@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font: 13px 'JetBrains Mono', 'Courier New', monospace;
+}
+
+main { padding: 5px 8px; }
+
+#plot {
+    display: block;
+    width: 100%;
+    height: 310px;
+}
+
+#plot text, #arrow path, #walk circle { fill: var(--text); }
+#plot line { stroke: var(--text); }
+
+.axis-name {
+    font: italic 21px 'Times New Roman', serif;
+}
+
+.axis-tick { font-size: 11px; }
+
+#walk polyline {
+    fill: none;
+    stroke: var(--text);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4px;
+}
+
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 2px 5px;
+}
+
+button, input {
+    background: var(--surface);
+    border: 1px solid var(--text);
+    border-radius: 0;
+    color: var(--text);
+    font: inherit;
+    min-height: 30px;
+    padding: 3px 6px;
+}
+
+input { width: 60px; }
+button { cursor: pointer; }
+button:hover { background: var(--hover-bg); }
+
+button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--link-strong);
+    outline-offset: 2px;
+}
