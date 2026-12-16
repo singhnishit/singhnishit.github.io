@@ -1,5 +1,6 @@
 ---
 title: "how does an SMAT kill itself?"
+slug: "how-does-an-smat-kill-itself"
 date: "9/9/26"
 sortDate: "2026-09-09"
 homepagePinned: true

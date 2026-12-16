@@ -1,12 +1,12 @@
 ---
-import { welfareSeriesSlugs as seriesSlugs } from '../utils/blog-series.mjs';
+import { welfareSeriesEntryIds } from '../utils/blog-series.mjs';
 import { wordCount } from '../utils/blog.mjs';
 import { blogLogos } from '../data/blog-logos';
 const { posts, detailed = false, showSeriesLink = true } = Astro.props;
-const series = seriesSlugs.map(slug => posts.find(post => post.slug === slug)).filter(Boolean);
+const series = welfareSeriesEntryIds.map(id => posts.find(post => post.id === id)).filter(Boolean);
 let grouped = false;
 const groups = posts.flatMap(post => {
-  if (!seriesSlugs.includes(post.slug)) return [{ series: false, posts: [post] }];
+  if (!welfareSeriesEntryIds.includes(post.id)) return [{ series: false, posts: [post] }];
   if (grouped) return [];
   grouped = true;
   return [{ series: true, posts: [...series].sort((a, b) => Number(Boolean(b.data.pinned)) - Number(Boolean(a.data.pinned))) }];
@@ -22,10 +22,10 @@ const imageUrl = path => path.startsWith('http') ? path : import.meta.env.BASE_U
           <img src={post.data.thumbnail ? imageUrl(post.data.thumbnail) : 'https://via.placeholder.com/160x100/e0e0e0/888888?text=Thumbnail'} alt={post.data.title} />
         </div>
         <div class="item-content">
-          <h3><a href={`${import.meta.env.BASE_URL}blog/${post.slug}`}>{post.data.title}</a></h3>
+          <h3><a href={`${import.meta.env.BASE_URL}blog/${post.slug}/`}>{post.data.title}</a></h3>
           <p class="date">{post.data.date}</p>
           <p class="date word-count">{wordCount(post.body).toLocaleString('en-US')} words</p>
-          {detailed && <a href={`${import.meta.env.BASE_URL}blog/${post.slug}`}>read</a>}
+          {detailed && <a href={`${import.meta.env.BASE_URL}blog/${post.slug}/`}>read</a>}
         </div>
     {group.series && index === 0 && (
       <div class="series-context">

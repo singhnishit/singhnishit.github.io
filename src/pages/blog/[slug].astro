@@ -4,7 +4,7 @@ import Eliza from '../../components/Eliza.astro';
 import BlogContext from '../../components/BlogContext.astro';
 import AIDisclosure from '../../components/AIDisclosure.astro';
 import { getCollection } from 'astro:content';
-import { welfareSeriesSlugs } from '../../utils/blog-series.mjs';
+import { welfareSeriesEntryIds } from '../../utils/blog-series.mjs';
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
@@ -16,11 +16,11 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
-const seriesPosts = welfareSeriesSlugs.includes(post.slug)
+const seriesPosts = welfareSeriesEntryIds.includes(post.id)
     ? await getCollection('blog') : [];
-const otherSeriesPosts = welfareSeriesSlugs
-    .filter(slug => slug !== post.slug)
-    .map(slug => seriesPosts.find(entry => entry.slug === slug))
+const otherSeriesPosts = welfareSeriesEntryIds
+    .filter(id => id !== post.id)
+    .map(id => seriesPosts.find(entry => entry.id === id))
     .filter(Boolean);
 ---
 <Layout title="blog" pageTitle={post.data.title} image={post.data.thumbnail} article published={post.data.sortDate} fitContent>
@@ -44,7 +44,7 @@ const otherSeriesPosts = welfareSeriesSlugs
 
         <div class="blog-post-body">
             <Content />
-            {post.slug === 'eliza' && <Eliza />}
+            {post.id === '6_eliza.md' && <Eliza />}
         </div>
 
         {post.data.context && <BlogContext context={post.data.context} />}

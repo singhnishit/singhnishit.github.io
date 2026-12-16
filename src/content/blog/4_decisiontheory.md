@@ -1,5 +1,6 @@
 ---
 title: "decision theory(s)"
+slug: "decision-theory"
 date: "16/9/26"
 sortDate: "2026-09-16"
 homepagePinned: false

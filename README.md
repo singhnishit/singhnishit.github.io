@@ -113,10 +113,13 @@ Publishing includes all non-ignored local changes. Review the file list first. L
 Each blog post needs a sorting date in addition to its display date:
 
 ```yaml
+slug: "termination-ambivalence"
 date: "16/10/2026"
 sortDate: "2026-10-16"
 homepagePinned: true
 ```
+
+Set `slug` to the short, hyphenated name you want in the public URL. For example, this post opens at `/blog/termination-ambivalence/`. If you change a published slug, add a redirect in `astro.config.mjs`.
 
 `date` is the displayed label; `sortDate` must be a valid quoted YYYY-MM-DD date. Both the homepage selection and the full blog archive put posts marked `pinned: true` first, then sort the remaining posts newest first. Filename numbers do not affect ordering. For the existing reading list, only September 2026 was specified, so its sorting date uses September 1.
 

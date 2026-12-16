@@ -1,5 +1,6 @@
 ---
 title: "adaptive vs. non-adaptive queries"
+slug: "adaptive-vs-non-adaptive-queries"
 date: "12/11/2026"
 sortDate: "2026-11-12"
 homepagePinned: true

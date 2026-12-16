@@ -1,5 +1,6 @@
 ---
 title: "(3) connected welfare(s)"
+slug: "connected-welfare"
 date: "02/11/2026"
 sortDate: "2026-11-02"
 homepagePinned: true
@@ -17,7 +18,7 @@ context:
     Work done as part of the research fellowship at [Lossfunk](https://lossfunk.com). Thanks to [Paras](https://x.com/paraschopra) for early discussions.
 thumbnail: "/assets/thumbnails/connected-welfares.png"
 ---
->This blogpost is the third entry in a series about agent identities and welfare. It closely follows the ideas outlined in the [eigenism text](https://www.eigenism.org) and attempts a construction of connectedness via information theory. The first part can be viewed [here](https://singhnishit.github.io/blog/7_corrigibility/), and the second part [here](https://singhnishit.github.io/blog/8_eigenism/).
+>This blogpost is the third entry in a series about agent identities and welfare. It closely follows the ideas outlined in the [eigenism text](https://www.eigenism.org) and attempts a construction of connectedness via information theory. The first part can be viewed [here](/blog/termination-ambivalence/), and the second part [here](/blog/source-code-identities/).
 
 ![r/place](/assets/connected-welfare/ezgif.com-gif-maker.gif)
 **Unconsensus** - *I asked about 1000 [qwens](https://ollama.com/library/qwen3:0.6b) to each color a cell, one by one, and propose the change to the rest of the group. They also had to permission to "overwrite" - as in delete or update a previously colored cell. Their collective goal was to make any coherent image. The dots in the background was the canvas after 24 hours of deliberation. The airplane was added in post :p*
@@ -26,7 +27,7 @@ Dealing with topics like welfare is difficult by construction. If we do not have
 
 Several camps in philosophy have tried to construct definitions of "welfare". Egoism places the "self" or the "individual" as the epicenter of human motivation. You pursue goals and take actions which prove to be (directly or indirectly) desirable to your "self". Utilitarianism posits that any action should be taken with the consideration of maximising overall welfare to every single affected entity. Egoism leaves no room for [martyrdom](https://www.google.com/search?q=https://theanarchistlibrary.org/library/morse-monroe-egoism-conscious-and-unconscious%23:~:text%3DA%2520man%2520is,all%2520the%2520virtues.), and utilitarianism [asks too much of us](https://utilitarianism.net/objections-to-utilitarianism/demandingness/).
 
-Consider a compromise - your actions should take into consideration the people it affects, but the consideration should be weighed by how "close" they are to you. This is the fulcrum of the arguments laid out in the [eigenism](https://eigenism.org) text. Suppose we could [somehow calculate](https://singhnishit.github.io/blog/8_eigenism/) how "close" someone is to an "individual", how do we define "the people it affects"?
+Consider a compromise - your actions should take into consideration the people it affects, but the consideration should be weighed by how "close" they are to you. This is the fulcrum of the arguments laid out in the [eigenism](https://eigenism.org) text. Suppose we could [somehow calculate](/blog/source-code-identities/) how "close" someone is to an "individual", how do we define "the people it affects"?
 
 ## Towards collective welfare
 
@@ -117,7 +118,7 @@ An implementation of the preceeding definition can be found below. Once an agent
 
 
 
-[^1]:[1] An attempt of constructing the "connected-ness" value can be found [here](https://singhnishit.github.io/blog/8_eigenism/). The writeup tries to construct an expression of "connected-ness" that is -
+[^1]:[1] An attempt of constructing the "connected-ness" value can be found [here](/blog/source-code-identities/). The writeup tries to construct an expression of "connected-ness" that is -
 
     1. Based off of the mutual information between two entities (*see* [Shannon Entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory))),
 
@@ -132,7 +133,7 @@ An implementation of the preceeding definition can be found below. Once an agent
 
     If your criteria for wellbeing also includes *being close to your friends*, then this action, in the next time step, has utility flowing back to you.
 
-[^3]:[3] Proof (lifted from the previous blog on [source code identities](https://singhnishit.github.io/blog/8_eigenism/)) - Let \(i\) identify the evaluator and \(j\) identify a carrier. The final definition
+[^3]:[3] Proof (lifted from the previous blog on [source code identities](/blog/source-code-identities/)) - Let \(i\) identify the evaluator and \(j\) identify a carrier. The final definition
     $$
     c_{ij}=\frac{\phi_j(v_i)}{E_i},
     \qquad

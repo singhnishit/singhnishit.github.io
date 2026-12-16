@@ -2,10 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import BlogPostList from '../../components/BlogPostList.astro';
 import { getCollection } from 'astro:content';
-import { welfareSeriesSlugs } from '../../utils/blog-series.mjs';
+import { welfareSeriesEntryIds } from '../../utils/blog-series.mjs';
 
 const allPosts = await getCollection('blog');
-const posts = welfareSeriesSlugs.map(slug => allPosts.find(post => post.slug === slug)).filter(Boolean);
+const posts = welfareSeriesEntryIds.map(id => allPosts.find(post => post.id === id)).filter(Boolean);
 ---
 <Layout title="agent identities and welfare" pageTitle="agent identities and welfare — series" fitContent>
     <BlogPostList posts={posts} detailed showSeriesLink={false} />

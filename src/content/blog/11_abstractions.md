@@ -1,5 +1,6 @@
 ---
 title: "concepts and random walks and random measurements"
+slug: "concepts-and-random-walks"
 date: "13/12/2026"
 sortDate: "2026-12-13"
 homepagePinned: true

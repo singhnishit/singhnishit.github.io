@@ -1,5 +1,6 @@
 ---
 title: "what i'm reading / watching / listening to"
+slug: "reading-watching-listening"
 date: "last updated in late november, 2026"
 sortDate: "2026-09-01"
 homepagePinned: true
