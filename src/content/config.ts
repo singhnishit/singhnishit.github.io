@@ -40,8 +40,10 @@ const researchCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
-    authors: z.string(),
+    authors: z.string().optional(),
     venue: z.string(),
+    workshop: z.boolean().default(false),
+    availability: z.string().optional(),
     link: z.string().url().optional(),
     linkLabel: z.string().default('arXiv'),
     links: entryLinks,

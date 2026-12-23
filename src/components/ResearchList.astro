@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EntryLinks from './EntryLinks.astro';
+
+interface Props {
+    papers: CollectionEntry<'research'>[];
+}
+
+const { papers } = Astro.props;
+const imageUrl = (path: string) => path.startsWith('http')
+    ? path
+    : import.meta.env.BASE_URL + path.replace(/^\/?public\//, '').replace(/^\//, '').replace(/\/$/, '');
+---
+
+{papers.map(({ data }) => (
+    <div class="list-item">
+        {data.thumbnail && (
+            <div class="item-image">
+                <img src={imageUrl(data.thumbnail)} alt={data.title} />
+            </div>
+        )}
+        <div class="item-content">
+            <h3>{data.title}</h3>
+            {data.authors && <p class="author">{data.authors}</p>}
+            <p class="date">{data.venue}</p>
+            {data.availability && <p>{data.availability}</p>}
+            <EntryLinks links={data.links} link={data.link} linkLabel={data.linkLabel} />
+        </div>
+    </div>
+))}
